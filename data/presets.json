@@ -1,0 +1,35 @@
+{
+  "contextTokens": [4096, 8192, 16384, 32768, 65536, 131072, 262144],
+  "outputTokens": [512, 1024, 2048, 4096, 8192],
+  "concurrentRequests": [1, 2, 4, 8, 16, 32, 64, 128, 256],
+  "benchmarkedShare": {
+    "note": "Requests at once that met 20 tokens/s in a benchmark, against the limits for the same setup: theoretical is the lower of memory and memory speed, processing is processing power. One model (Qwen2.5-7B-Instruct; llamacpp: Qwen3-8B Q4_K_M), one L40S, 4000 + 500 tokens. A rule of thumb elsewhere.",
+    "sglang": { "measured": 24, "theoretical": 105, "processing": 142 },
+    "vllm": { "measured": 42, "theoretical": 107, "processing": 142 },
+    "llamacpp": { "measured": 20, "theoretical": 36, "processing": 122 }
+  },
+  "promptShare": {
+    "note": "Texts of about 500 tokens read a second, against what the GPU's processing power allows. Measured on one L40S, 2026-12-23. Qwen3-Embedding-0.6B: 324 a second on SGLang and 269 on vLLM, of 822. BERT types (encoder), BGE-M3: 325 on SGLang and 370 on vLLM, of 1161; the lower one is used.",
+    "sglang": 0.39, "vllm": 0.32, "encoder": 0.28
+  },
+  "choices": {
+    "requests": [1, 4, 8, 12, 16, 32, 64, 128], "users": [10, 25, 50, 100, 250, 500, 1000], "activeShare": [10, 20, 50, 100],
+    "inputTokens": [500, 1000, 2000, 4000, 8000, 16000], "outputTokens": [100, 250, 500, 1000, 2000, 4000],
+    "embeddingTokens": [100, 250, 500, 1000, 2000], "images": [0, 1, 2, 4], "audioSeconds": [10, 30, 60, 300]
+  },
+  "kinds": {
+    "note": "Typical requests by kind of model; judgements, not measurements.",
+    "image": { "inputTokens": 1000, "outputTokens": 500, "requestsPerMinutePerUser": 1, "images": 1 },
+    "embedding": { "inputTokens": 500, "requestsPerMinutePerUser": 10 },
+    "speech": { "audioSeconds": 30, "outputTokensPerSecond": 4, "requestsPerMinutePerUser": 1 }
+  },
+  "defaults": {
+    "note": "A typical request when none is given: a judgement for mixed chat, document, agent and coding use, not a measurement.",
+    "inputTokens": 4000, "outputTokens": 500, "requestsPerMinutePerUser": 1
+  },
+  "workloads": {
+    "chat": { "inputTokens": 4000, "outputTokens": 500, "requestsPerMinutePerUser": 1 },
+    "rag": { "inputTokens": 8000, "outputTokens": 1000, "requestsPerMinutePerUser": 0.5 },
+    "coding": { "inputTokens": 8000, "outputTokens": 500, "requestsPerMinutePerUser": 4 }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "schemaVersion": 1,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "engine": "sglang",
+  "image": "lmsysorg/sglang:v0.5.16-cu129",
+  "kvCacheDtype": "bfloat16",
+  "contextLength": 32768,
+  "gpuNames": [
+    "NVIDIA L40S"
+  ],
+  "inputTokens": 4000,
+  "outputTokens": 500,
+  "steps": [
+    {
+      "concurrency": 1,
+      "completed": 2,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.4,
+      "tokensPerSecondMean": 28.6
+    },
+    {
+      "concurrency": 2,
+      "completed": 4,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.7,
+      "tokensPerSecondMean": 27.5
+    },
+    {
+      "concurrency": 4,
+      "completed": 8,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.4,
+      "tokensPerSecondMean": 26.6
+    },
+    {
+      "concurrency": 8,
+      "completed": 16,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 1.1,
+      "tokensPerSecondMean": 25.4
+    },
+    {
+      "concurrency": 16,
+      "completed": 32,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.8,
+      "tokensPerSecondMean": 22.8
+    },
+    {
+      "concurrency": 24,
+      "completed": 48,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 1.1,
+      "tokensPerSecondMean": 20.3
+    },
+    {
+      "concurrency": 28,
+      "completed": 56,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 1.1,
+      "tokensPerSecondMean": 19.3
+    },
+    {
+      "concurrency": 32,
+      "completed": 64,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 1.5,
+      "tokensPerSecondMean": 18.2
+    }
+  ],
+  "note": "Rebuilt from the benchmark's printed output, which is rounded to 0.1; the original file was lost. completed is two per slot, as the test sends, and none was reported as failed."
+}

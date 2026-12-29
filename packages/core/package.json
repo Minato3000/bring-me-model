@@ -1,0 +1,25 @@
+{
+  "name": "@bring-me-model/core",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "author": "Minato3000",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Minato3000/bring-me-model.git"
+  }
+}

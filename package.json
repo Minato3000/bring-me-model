@@ -1,0 +1,21 @@
+{
+  "name": "bring-me-model-repo",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build -w @bring-me-model/core && npm run build -w @bring-me-model/runner && npm run build -w bring-me-model && npm run build -w @bring-me-model/web && npm run build -w bring-me-model-vscode",
+    "test": "npm run build && npm test --workspaces --if-present",
+    "refresh-models": "npm run build -w @bring-me-model/core && node packages/core/refresh-models.mjs"
+  },
+  "author": "Minato3000",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Minato3000/bring-me-model.git"
+  }
+}

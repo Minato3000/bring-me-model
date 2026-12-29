@@ -1,0 +1,114 @@
+{
+  "name": "bring-me-model-vscode",
+  "displayName": "Bring Me Model",
+  "description": "Load, run and manage LLMs on your own GPUs: see whether a model fits, choose its GPU memory, and start it with SGLang, vLLM or llama.cpp.",
+  "version": "1.0.0",
+  "license": "Apache-2.0",
+  "private": true,
+  "publisher": "Minato3000",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "media/icon.png",
+  "main": "dist/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "It runs Docker and downloads models."
+    },
+    "virtualWorkspaces": false
+  },
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "bringMeModel.open",
+        "title": "Open",
+        "category": "Bring Me Model"
+      },
+      {
+        "command": "bringMeModel.load",
+        "title": "Load a Model",
+        "category": "Bring Me Model"
+      },
+      {
+        "command": "bringMeModel.settings",
+        "title": "Settings",
+        "category": "Bring Me Model",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "bringMeModel.showLog",
+        "title": "Show Log",
+        "category": "Bring Me Model"
+      },
+      {
+        "command": "bringMeModel.issue",
+        "title": "Raise an Issue",
+        "category": "Bring Me Model"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "bringMeModel",
+          "title": "Bring Me Model",
+          "icon": "media/sidebar.png"
+        }
+      ]
+    },
+    "views": {
+      "bringMeModel": [
+        {
+          "type": "webview",
+          "id": "bringMeModel.panel",
+          "name": "Models",
+          "icon": "media/sidebar.png"
+        }
+      ]
+    },
+    "menus": {
+      "view/title": [
+        {
+          "command": "bringMeModel.settings",
+          "when": "view == bringMeModel.panel && bringMeModel.page == Models",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "build": "tsc && vite build && vite build -c vite.panel.config.ts && node copy.mjs",
+    "test": "vitest run",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-dependencies --allow-missing-repository -o bring-me-model.vsix"
+  },
+  "dependencies": {
+    "@bring-me-model/core": "1.0.0",
+    "@bring-me-model/runner": "1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/vscode": "~1.107.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "@vscode/vsce": "^4.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "author": "Minato3000",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Minato3000/bring-me-model.git"
+  }
+}

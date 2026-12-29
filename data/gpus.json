@@ -1,0 +1,68 @@
+{
+  "note": "Peak memory bandwidth in GB/s, from the listed NVIDIA or partner source, checked 2026-12-22. Names must equal what nvidia-smi prints; only NVIDIA L40S has been checked against a real card. GPUs not listed get no speed ceiling. memoryGB is the capacity from the same source (or memorySource), checked 2026-12-22; GPU presets count it as that many times 10^9 bytes, a floor below what nvidia-smi reports, unless idle readings from a real card are given. A card sold in several editions is listed once, with the lowest figures among them; aka holds the names nvidia-smi gives. teraflops is BF16 on the tensor cores, without sparsity.",
+  "gpus": [
+    {
+      "name": "NVIDIA L40S",
+      "bandwidthGBs": 864,
+      "source": "https://www.nvidia.com/en-us/data-center/l40s.md",
+      "memoryGB": 48,
+      "idle": {
+        "totalMiB": 49140,
+        "freeMiB": 48480,
+        "source": "nvidia-smi on an idle L40S (driver 550.163.01), read 2026-12-22"
+      },
+      "teraflops": 362,
+      "teraflopsSource": "https://www.nvidia.com/en-us/data-center/l40s.md"
+    },
+    {
+      "name": "NVIDIA RTX 6000 Ada Generation",
+      "bandwidthGBs": 960,
+      "source": "https://pny.com/NVIDIA-rtx-6000-ada",
+      "memoryGB": 48,
+      "memorySource": "https://www.nvidia.com/content/dam/en-zz/Solutions/gtcs22/design-visualization/quadro-product-literature/quadro-ampere-linecard-us-nvidia-web.pdf",
+      "teraflops": 364,
+      "teraflopsSource": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+    },
+    {
+      "name": "NVIDIA RTX PRO 5000 Blackwell",
+      "bandwidthGBs": 1344,
+      "source": "https://www.nvidia.com/en-us/products/workstations/professional-desktop-gpus/rtx-pro-5000",
+      "memoryGB": 48,
+      "teraflops": 260,
+      "teraflopsSource": "Worked out: 4 x 65 TFLOPS FP32 (flopper.io, not an NVIDIA figure), the ratio in https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf"
+    },
+    {
+      "name": "NVIDIA RTX PRO 6000 Blackwell",
+      "bandwidthGBs": 1597,
+      "source": "https://www.nvidia.com/en-us/data-center/rtx-pro-6000-blackwell-server-edition.md",
+      "memoryGB": 96,
+      "aka": [
+        "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+        "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+        "NVIDIA RTX PRO 6000 Blackwell Max-Q Workstation Edition"
+      ],
+      "teraflops": 438.9,
+      "teraflopsSource": "https://www.nvidia.com/content/dam/en-zz/Solutions/design-visualization/quadro-product-literature/pdf/NVIDIA-RTX-Blackwell-PRO-GPU-Architecture-v1_1.pdf (Max-Q, the lowest of the editions)"
+    },
+    {
+      "name": "NVIDIA H100",
+      "bandwidthGBs": 2000,
+      "source": "https://www.pny.com/file%20library/company/support/product%20brochures/nvidia%20data%20center%20gpus/nvidia-h100-datasheet.pdf",
+      "memoryGB": 80,
+      "aka": [
+        "NVIDIA H100 PCIe",
+        "NVIDIA H100 80GB HBM3"
+      ],
+      "teraflops": 756,
+      "teraflopsSource": "Half of 1513 with sparsity: https://bxin.cisco.com/c/dam/en/us/products/collateral/servers-unified-computing/ucs-c-series-rack-servers/nvidia-h100-80-gpu.pdf"
+    },
+    {
+      "name": "NVIDIA H200",
+      "bandwidthGBs": 4800,
+      "source": "https://www.nvidia.com/en-us/data-center/h200.md",
+      "memoryGB": 141,
+      "teraflops": 989,
+      "teraflopsSource": "Half of 1979 with sparsity: https://www.nvidia.com/en-us/data-center/h200.md"
+    }
+  ]
+}

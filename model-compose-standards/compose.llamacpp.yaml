@@ -1,0 +1,37 @@
+name: model
+
+services:
+  inference:
+    image: ${ENGINE_IMAGE:-ghcr.io/ggml-org/llama.cpp:server-cuda-b13681}
+    restart: unless-stopped
+    stop_grace_period: 60s # lets running requests finish
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs: [/tmp]
+    # This image takes its settings as variables; it refuses --name=value.
+    environment:
+      LLAMA_ARG_MODEL: /models/${MODEL_DIR:?Set MODEL_DIR to a directory inside MODEL_PATH}/${MODEL_FILE:?Set MODEL_FILE to a GGUF file inside MODEL_DIR}
+      LLAMA_ARG_ALIAS: ${SERVED_MODEL_NAME:-model}
+      LLAMA_ARG_HOST: 0.0.0.0
+      LLAMA_ARG_PORT: "8000"
+      LLAMA_ARG_N_GPU_LAYERS: all
+      LLAMA_ARG_FIT: "off" # stop when the GPU is too full, instead of moving layers to the slow CPU
+      LLAMA_ARG_N_PARALLEL: ${MAX_RUNNING_REQUESTS:-4}
+      LLAMA_ARG_CTX_SIZE: ${TOTAL_CONTEXT:-32768} # shared equally by the requests
+      LLAMA_ARG_CACHE_RAM: "0"
+    volumes:
+      - ${MODEL_PATH:-./models}:/models:ro
+    network_mode: bridge # Docker's shared network; one of its own for every model can use up Docker's addresses
+    ports:
+      - "11502:8000"
+    healthcheck: { test: ["CMD", "curl", "-fs", "http://127.0.0.1:8000/health"], interval: 10s, timeout: 10s, retries: 6, start_period: 30m }
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - { driver: nvidia, device_ids: ["0"], capabilities: [gpu] }
+    logging: { driver: json-file, options: { max-size: "100m", max-file: "5" } }
+    command:
+      - --no-kv-unified
+      - --metrics

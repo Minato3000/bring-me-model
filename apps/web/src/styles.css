@@ -1,0 +1,758 @@
+@import "tailwindcss";
+
+/* Tokens and shapes follow the "two questions" design: a sentence, a beam, an answer. Two modes, square corners. */
+@font-face {
+  font-family: Archivo;
+  src: url("./assets/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+2191, U+2193, U+2212;
+}
+@font-face {
+  font-family: Archivo;
+  src: url("./assets/archivo-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+1E00-1EFF, U+20A0-20C0;
+}
+:root {
+  --bg: #040406;
+  --raised: #0c0d12;
+  --text: #f1f2f4;
+  --mute: #9ca1ae;
+  --line: #24262f;
+  --ctl: #747a8e;
+  --accent: #8be6d4;
+  --on: #04201b;
+  --warn: #e8b77a;
+  --beam: #3c64eb, #28cdd7, #beffe6, #a569f5, #f5a05a;
+  --art: url("./assets/bifrost-dark.webp");
+  color-scheme: dark;
+}
+:root[data-mode="light"] {
+  --bg: #f3f2ee;
+  --raised: #ffffff;
+  --text: #14161c;
+  --mute: #50545f;
+  --line: #d6d4cc;
+  --ctl: #777b86;
+  --accent: #0b625a;
+  --on: #ffffff;
+  --warn: #7f4c07;
+  --beam: #1e3cbe, #0087aa, #009678, #6e32be, #c8641e;
+  --art: url("./assets/bifrost-light.webp");
+  color-scheme: light;
+}
+@theme inline {
+  --font-sans: Archivo, Arial, system-ui, sans-serif;
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-ctl: var(--ctl);
+  --color-accent: var(--accent);
+  --color-warn: var(--warn);
+}
+
+@layer components {
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.45;
+}
+/* Everything still scrolls by wheel, touch and keys; only the bars are hidden. */
+*,
+html {
+  scrollbar-width: none;
+}
+::-webkit-scrollbar {
+  display: none;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.4;
+}
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* The question, the beam and the answer. The columns stay beside the beam on wide screens. */
+.page {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  overflow: hidden;
+}
+.top {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 6px 40px;
+}
+.sides {
+  position: relative;
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  column-gap: clamp(150px, 20.3vw, 260px);
+  padding: clamp(8px, 7dvh, 56px) 40px 8px;
+}
+.sides > section {
+  width: 100%;
+  max-width: 540px;
+  min-width: 0;
+}
+.sides > section:first-child {
+  justify-self: end;
+}
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.view h2 {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.bifrost {
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: 200px;
+  margin-left: -100px;
+  pointer-events: none;
+}
+.bifrost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--art) center / 100% 100% no-repeat;
+}
+.falls {
+  position: absolute;
+  inset-block: 0;
+  left: 66px;
+  width: 68px;
+  overflow: hidden;
+  mask-image: linear-gradient(transparent, #000 14%, #000 82%, transparent);
+  mix-blend-mode: screen;
+}
+[data-mode="light"] .falls {
+  mix-blend-mode: normal;
+  opacity: 0.7;
+}
+.falls img {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 200%;
+}
+
+/* The question: labelled rows whose heights do not depend on what they hold. */
+.ask-rows {
+  margin-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.ask-row {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  align-items: center;
+  height: 56px;
+  border-bottom: 1px solid var(--line);
+}
+.ask-row.tall {
+  height: 64px;
+}
+.many .ask-row:not(.tall) {
+  height: 48px;
+}
+.ask-row.act {
+  height: 76px;
+  border-bottom: 0;
+}
+.ask-row .k {
+  color: var(--mute);
+  font-size: 13px;
+}
+.ask-row .v {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  font-size: 18px;
+  white-space: nowrap;
+}
+.ask-row.act .v {
+  gap: 24px;
+  font-size: 15px;
+}
+.ask-row .go {
+  padding: 0 34px;
+}
+/* A choice is marked by its arrow, and only a box to type in is underlined. */
+.ask-row button.blank:not(:hover, :focus-visible, [aria-expanded="true"]) {
+  background: none;
+}
+.ask-row button.blank {
+  padding-left: 0;
+}
+.ask-row input.blank {
+  min-width: 68px;
+}
+.ask-row .hold .arrow {
+  opacity: 1 !important;
+}
+.model {
+  display: block;
+  width: 100%;
+  max-height: 50px;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  field-sizing: content;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 24px;
+  overflow: auto;
+  resize: none;
+  word-break: break-all;
+}
+.model.long {
+  font-size: 14px;
+  line-height: 16px;
+}
+.model:focus-visible {
+  outline: none;
+}
+.ask-row:has(.model:hover, .model:focus-visible) {
+  background: linear-gradient(90deg, var(--beam)) left 104px bottom / calc(100% - 104px) 2px no-repeat;
+}
+.model::placeholder {
+  color: var(--mute);
+  font-weight: 400;
+}
+.assumed {
+  margin-top: 20px;
+}
+.assumed .head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  color: var(--mute);
+  font-size: 13px;
+}
+.assumed .head .link {
+  margin-block: 4px;
+  color: var(--text);
+}
+.assumed dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.assumed dl > div {
+  border-bottom: 1px solid var(--line);
+  padding: 8px 8px 8px 0;
+}
+/* The last value takes the rest of its line, so the rule below it is whole. */
+.assumed dl > div:last-child:nth-child(3n + 1) {
+  grid-column: span 3;
+}
+.assumed dl > div:last-child:nth-child(3n + 2) {
+  grid-column: span 2;
+}
+.assumed dt {
+  color: var(--mute);
+  font-size: 12px;
+}
+.assumed dd {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* A sentence and its blanks. */
+.sentence {
+  font-size: 26px;
+  font-stretch: 90%;
+  line-height: 1.7;
+}
+.sentence.small {
+  font-size: 21px;
+  line-height: 2;
+}
+.sentence.fine {
+  font-size: 17px;
+  line-height: 2;
+}
+.hold {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+/* One underline: grey at rest, and the beam runs along it when pointed at. */
+.blank {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  border: 0;
+  padding: 0 3px 3px;
+  background:
+    linear-gradient(90deg, var(--beam)) left bottom / 0 2px no-repeat,
+    linear-gradient(var(--ctl), var(--ctl)) left bottom / 100% 1px no-repeat;
+  color: var(--accent);
+  font-weight: 600;
+  line-height: 1.35;
+}
+.blank:hover,
+.blank:focus-visible,
+.blank[aria-expanded="true"] {
+  background-size: 100% 2px, 100% 1px;
+}
+input.blank {
+  display: inline-block;
+  vertical-align: baseline;
+}
+input.blank:focus-visible,
+.line:focus-visible {
+  outline: none;
+}
+.blank::placeholder {
+  color: var(--accent);
+  opacity: 1;
+}
+.blank.empty::placeholder {
+  color: var(--mute);
+  font-weight: 400;
+}
+input.blank ~ .arrow {
+  position: absolute;
+  top: calc(50% - 5px);
+  right: 3px;
+  color: var(--accent);
+  pointer-events: none;
+}
+[aria-expanded="true"] > .arrow,
+[aria-expanded="true"] ~ .arrow {
+  transform: rotate(180deg);
+}
+/* With a mouse the arrows wait until they are pointed at; a touch screen always shows them. */
+@media (hover: hover) {
+  .hold:not(:hover, :focus-within) .arrow {
+    opacity: 0;
+  }
+}
+.menu {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  min-width: max(100%, 130px);
+  border: 1px solid var(--line);
+  padding: 8px 0 4px;
+  background: linear-gradient(90deg, var(--beam)) top / 100% 2px no-repeat, var(--raised);
+  box-shadow: 0 18px 44px rgb(0 0 0 / 0.35);
+  font-size: 15px;
+  font-stretch: 100%;
+  line-height: 1.3;
+}
+.menu.up {
+  top: auto;
+  bottom: calc(100% + 6px);
+}
+.menu.wide {
+  grid-template-columns: repeat(2, max-content);
+  width: max-content;
+}
+.opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 36px;
+  padding: 0 16px;
+  color: var(--text);
+  font-weight: 400;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.opt[data-at] {
+  background: linear-gradient(90deg, var(--beam)) left 16px bottom 3px / calc(100% - 32px) 2px no-repeat;
+}
+.opt[aria-selected="true"] {
+  color: var(--accent);
+  font-weight: 700;
+}
+.opt[aria-disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+.hint,
+.note {
+  color: var(--mute);
+  font-size: 12px;
+  font-weight: 400;
+}
+.note {
+  font-size: 13px;
+}
+
+/* Which question; which file. */
+.tab {
+  min-height: 44px;
+  background: linear-gradient(90deg, var(--beam)) left bottom / 0 2px no-repeat;
+  color: var(--mute);
+}
+.tab:hover {
+  background-size: 100% 2px;
+  color: var(--text);
+}
+.tab[aria-pressed="true"] {
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 100% 2px no-repeat;
+  color: var(--text);
+  font-weight: 700;
+}
+.link {
+  background:
+    linear-gradient(90deg, var(--beam)) left bottom / 0 2px no-repeat,
+    linear-gradient(var(--ctl), var(--ctl)) left bottom / 100% 1px no-repeat;
+  padding-bottom: 3px;
+  text-align: left;
+}
+button.link,
+label.link {
+  min-height: 24px;
+  margin-block: 7px;
+}
+.link:not(:disabled):hover,
+.link:focus-visible {
+  background-size: 100% 2px, 100% 1px;
+}
+.go {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 24px;
+  background: var(--accent);
+  color: var(--on);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.go:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.view .verdict {
+  font-size: 80px;
+  font-stretch: 75%;
+  font-weight: 800;
+  line-height: 0.95;
+  margin-bottom: 2px;
+}
+.figures {
+  border-top: 1px solid var(--line);
+}
+.figures > div {
+  display: grid;
+  grid-template-columns: minmax(140px, max-content) minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  padding: 6px 0;
+}
+.figures dt {
+  font-size: 22px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.from {
+  color: var(--mute);
+  font-size: 12px;
+}
+.from.good {
+  color: var(--accent);
+}
+.from.warn {
+  color: var(--warn);
+}
+
+/* A name and its box, on one ruled line. */
+.pair {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 42px;
+  border-bottom: 1px solid var(--line);
+}
+.pair .hold {
+  text-align: right;
+}
+.pairs.tightly .pair {
+  min-height: 36px;
+}
+.pairs {
+  border-top: 1px solid var(--line);
+}
+.line {
+  min-width: 0;
+  max-width: 100%;
+  border: 0;
+  padding: 5px 2px;
+  background:
+    linear-gradient(90deg, var(--beam)) left bottom / 0 2px no-repeat,
+    linear-gradient(var(--ctl), var(--ctl)) left bottom / 100% 1px no-repeat;
+  font-weight: 600;
+}
+.line:hover,
+.line:focus-visible {
+  background-size: 100% 2px, 100% 1px;
+}
+.line::placeholder {
+  color: var(--mute);
+  font-weight: 400;
+  opacity: 1;
+}
+.pair .line {
+  color: var(--accent);
+}
+
+/* Tables whose rows are choices. */
+.rows {
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+.tr {
+  display: grid;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 34px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.th {
+  color: var(--mute);
+  font-size: 12px;
+}
+button.tr:hover,
+button.tr:focus-visible {
+  background: linear-gradient(90deg, var(--beam)) left bottom / 100% 2px no-repeat;
+}
+/* Long content scrolls inside its own view, so the page does not. */
+.scroll {
+  max-height: max(260px, calc(100dvh - 390px));
+  overflow: auto;
+}
+.code {
+  overflow: auto;
+  border-block: 1px solid var(--line);
+  padding: 8px 0;
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+summary {
+  cursor: pointer;
+  border-top: 1px solid var(--line);
+  padding: 9px 0;
+  font-weight: 700;
+}
+
+.popup {
+  width: min(480px, calc(100vw - 32px));
+  max-width: none;
+  margin: auto;
+  background: var(--raised);
+  color: var(--text);
+}
+.popup::backdrop {
+  background: rgb(0 0 0 / 0.65);
+  backdrop-filter: blur(3px);
+}
+.popup .band {
+  height: 4px;
+  background: linear-gradient(90deg, var(--beam));
+}
+
+/* Narrow windows: the answer goes below the question, and the beam to the right edge. */
+@media (max-width: 1023px) {
+  .top {
+    padding: 8px 76px 8px 20px;
+  }
+  .sides {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    row-gap: 36px;
+    padding: 12px 76px 20px 20px;
+  }
+  .sides > section,
+  .sides > section:first-child {
+    justify-self: start;
+    max-width: 640px;
+  }
+  .page > footer {
+    padding-right: 76px !important;
+    padding-left: 20px !important;
+  }
+  .bifrost {
+    right: 14px;
+    left: auto;
+    width: 36px;
+    margin: 0;
+    overflow: hidden;
+  }
+  .bifrost::before {
+    inset-inline: -82px;
+  }
+  .falls {
+    left: -16px;
+  }
+  .scroll {
+    max-height: none;
+  }
+}
+@media (max-width: 560px) {
+  .top,
+  .sides {
+    padding-right: 44px;
+  }
+  .page > footer {
+    padding-right: 44px !important;
+  }
+  .bifrost {
+    right: 8px;
+    width: 20px;
+  }
+  .bifrost::before {
+    inset-inline: -90px;
+  }
+  .falls {
+    left: -24px;
+  }
+  .ask-row {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
+  .ask-row .v {
+    gap: 8px;
+    font-size: 16px;
+  }
+  .ask-row:has(.model:hover, .model:focus-visible) {
+    background-position: left 76px bottom;
+    background-size: calc(100% - 76px) 2px;
+  }
+  .assumed dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .assumed dl > div:last-child:nth-child(n) {
+    grid-column: auto;
+  }
+  .assumed dl > div:last-child:nth-child(odd) {
+    grid-column: span 2;
+  }
+  .view .verdict {
+    font-size: 64px;
+  }
+  .figures > div {
+    grid-template-columns: 104px minmax(0, 1fr);
+    gap: 2px 12px;
+  }
+  .from {
+    grid-column: 2;
+  }
+  .figures dt {
+    font-size: 18px;
+  }
+  .menu.wide {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .falls img {
+    animation: fall 2.2s linear infinite;
+  }
+  .bifrost::before {
+    animation: glow 3.2s ease-in-out infinite;
+  }
+  .blank,
+  .link,
+  .line,
+  .tab {
+    transition: background-size 0.25s;
+  }
+  .arrow {
+    transition: transform 0.15s, opacity 0.15s;
+  }
+}
+@keyframes fall {
+  to {
+    transform: translateY(50%);
+  }
+}
+@keyframes glow {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  45% {
+    opacity: 0.88;
+  }
+  55% {
+    opacity: 0.97;
+  }
+}
+}
+
+/* What is wrong, why, and what to do. The same everywhere. */
+.trouble {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-left: 2px solid var(--warn);
+  padding-left: 14px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+/* Under the box that it is about. */
+.wrong {
+  flex-basis: 100%;
+  padding-bottom: 6px;
+  color: var(--warn);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: normal;
+}
+.pair:has(> .wrong),
+.ask-row .v:has(> .wrong) {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+/* Ways to a better answer, one on a line. */
+.fixes li {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  border-bottom: 1px solid var(--line);
+}

@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 1,
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "engine": "vllm",
+  "image": "vllm/vllm-openai:v0.32.0-cu129",
+  "kvCacheDtype": "bfloat16",
+  "contextLength": 32768,
+  "gpuNames": [
+    "NVIDIA L40S"
+  ],
+  "inputTokens": 4000,
+  "outputTokens": 500,
+  "steps": [
+    {
+      "concurrency": 1,
+      "completed": 2,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.339305515,
+      "tokensPerSecondMean": 55.2362474423404
+    },
+    {
+      "concurrency": 2,
+      "completed": 4,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.4758507140000002,
+      "tokensPerSecondMean": 53.04939410773043
+    },
+    {
+      "concurrency": 4,
+      "completed": 8,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.3723418609999935,
+      "tokensPerSecondMean": 50.83473699481454
+    },
+    {
+      "concurrency": 8,
+      "completed": 16,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.5019629680000071,
+      "tokensPerSecondMean": 45.998005666881795
+    },
+    {
+      "concurrency": 16,
+      "completed": 32,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.6780440269999963,
+      "tokensPerSecondMean": 36.77314615319987
+    },
+    {
+      "concurrency": 32,
+      "completed": 64,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.7182957799999858,
+      "tokensPerSecondMean": 25.327196683907157
+    },
+    {
+      "concurrency": 40,
+      "completed": 80,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.7802221630000277,
+      "tokensPerSecondMean": 21.05568049813167
+    },
+    {
+      "concurrency": 42,
+      "completed": 84,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.8441695820000022,
+      "tokensPerSecondMean": 20.3124877066402
+    },
+    {
+      "concurrency": 43,
+      "completed": 86,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.8075196470000082,
+      "tokensPerSecondMean": 19.699327047376947
+    },
+    {
+      "concurrency": 44,
+      "completed": 88,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.8110285770000192,
+      "tokensPerSecondMean": 19.650578664802666
+    },
+    {
+      "concurrency": 48,
+      "completed": 96,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 0.8424226490000728,
+      "tokensPerSecondMean": 18.436598110099396
+    },
+    {
+      "concurrency": 64,
+      "completed": 128,
+      "failed": 0,
+      "preemptions": 0,
+      "firstTokenP99Seconds": 1.22043020100001,
+      "tokensPerSecondMean": 14.354631077496835
+    }
+  ]
+}

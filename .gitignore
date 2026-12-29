@@ -1,0 +1,13 @@
+# Dependencies and build output
+node_modules/
+dist/
+*.vsix
+apps/vscode/media/panel/
+apps/vscode/media/tool/
+apps/vscode/LICENSE
+
+# Local models, test deployments and logs
+workspace/
+
+# Secrets
+.env
