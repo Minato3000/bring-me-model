@@ -50,7 +50,7 @@ import {
   gpuTable,
   machine,
   engineOf,
-  COMMUNITY,
+  ADDED,
   storedBenchmarks,
   sizeOf,
   needs,
@@ -230,7 +230,7 @@ benchmark only:
   --out FILE            result file (default: inside the folder), e.g. result.json
 
 benchmarks: results for exactly the same model, engine, GPUs and sizes are used by every question.
-  add FILE              check a result and keep it in data/benchmarks/community, or in --out DIR
+  add FILE              check a result and keep it with the others, or in --out DIR
   --folder DIR          the deployment it ran on; needed for a file from the --command tool
 
 prompt-size sizes, in tokens:
@@ -385,13 +385,13 @@ async function benchmarksCommand([action, file, ...more]: string[], values: Valu
     };
   }
   const result = readBenchmark(readFileSync(file, "utf8"), setup);
-  const folder = values.out ?? COMMUNITY;
+  const folder = values.out ?? ADDED;
   const target = join(folder, benchmarkName(result));
   if (existsSync(target) && !values.force) throw new Error(`${target} already exists. Use --force to replace it.`);
   mkdirSync(folder, { recursive: true });
   writeFileSync(target, `${JSON.stringify(result, null, 2)}\n`);
   io.out(benchmarkText(result));
-  io.out(`Saved ${target}.${values.out ? "" : " Plans for this exact setup now use it. Commit it to share it."}`);
+  io.out(`Saved ${target}.${values.out ? "" : " Plans for this exact setup now use it. To share it, add the file to data/benchmarks/community with a pull request: https://github.com/Minato3000/bring-me-model"}`);
   return 0;
 }
 

@@ -17,6 +17,9 @@ export interface Config {
   engine?: "sglang" | "vllm" | "best";
 }
 
+/** Where this application keeps its settings. */
+export const settingsFolder = (env: NodeJS.ProcessEnv): string => join(env.XDG_CONFIG_HOME || join(env.HOME || homedir(), ".config"), "bring-me-model");
+
 /** The place every application keeps its deployments, so that all of them show the same list. */
 export interface Store {
   folder: string;
@@ -29,7 +32,7 @@ export interface Store {
 type Env = Record<string, string | undefined>;
 
 export function openStore(env: Env): Store {
-  const configFile = join(env.XDG_CONFIG_HOME || join(env.HOME || homedir(), ".config"), "bring-me-model", "config.json");
+  const configFile = join(settingsFolder(env), "config.json");
   let config: Config = {};
   if (existsSync(configFile)) {
     try {

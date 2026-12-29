@@ -45,7 +45,7 @@ import {
 import { type System } from "@bring-me-model/runner";
 import { remember, type About } from "./issue.js";
 import type { Prompts } from "./prompts.js";
-import { ROOT } from "./root.js";
+import { ADDED, ROOT } from "./root.js";
 import type { Screen } from "./opening.js";
 
 export interface Io {
@@ -67,7 +67,7 @@ export interface Io {
   engineOptions?: string[];
 }
 
-export { ROOT };
+export { ADDED, ROOT };
 export const BASELINES: Record<Engine, string> = { sglang: "compose.yaml", vllm: "compose.vllm.yaml", llamacpp: "compose.llamacpp.yaml" };
 
 export const OPTIONS = {
@@ -204,9 +204,9 @@ export const givenBenchmark = (values: Values) =>
   values.benchmark ? parseBenchmark(readFileSync(values.benchmark, "utf8")) : undefined;
 
 export const BENCHMARKS = join(ROOT, "data/benchmarks");
-export const COMMUNITY = join(BENCHMARKS, "community");
+const COMMUNITY = join(BENCHMARKS, "community");
 
-/** Results kept in the repository: this project's own first, then those people added. */
+/** Results that come with the application, and those added here: this project's own first, then those people added. */
 export function storedBenchmarks(): BenchmarkResult[] {
   const from = (folder: string, origin: BenchmarkResult["origin"]) =>
     (existsSync(folder) ? readdirSync(folder) : [])
@@ -219,7 +219,7 @@ export function storedBenchmarks(): BenchmarkResult[] {
           throw new Error(`${join(folder, name)} cannot be read. ${problemOf(error).message}`);
         }
       });
-  return [...from(BENCHMARKS, "stored"), ...from(COMMUNITY, "community")];
+  return [...from(BENCHMARKS, "stored"), ...[...new Set([COMMUNITY, ADDED])].flatMap((folder) => from(folder, "community"))];
 }
 
 /** Tokens given directly, or worked out from letters. */

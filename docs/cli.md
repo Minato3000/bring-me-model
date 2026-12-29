@@ -124,7 +124,7 @@ bring-me-model benchmarks add benchmark-4000-500.jsonl --folder deploy/qwen
 bring-me-model benchmarks list
 ```
 
-`add` checks the file and saves it in `data/benchmarks/community/`. Every plan for exactly that setup then uses it. Send it as a pull request to share it.
+`add` checks the file, saves it and says where. Every plan for exactly that setup then uses it. To share it, add the file to `data/benchmarks/community/` with a pull request.
 
 ## Rules
 

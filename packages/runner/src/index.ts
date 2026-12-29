@@ -11,6 +11,7 @@ export { statesOf, type State } from "./ready.js";
 export {
   deploymentNames, editedIn, findFolder, folderOf, keyOf, nameFor, openStore, portsInStore, readFiles, readRequest, saveConfig, usersOf, withRequest, writeFiles,
   type Config, type Request, type Store,
+  settingsFolder,
 } from "./store.js";
 export { isUp, overviewOf, overviews, promisedMiB, type Overview } from "./overview.js";
 export { gpuStates, type GpuState } from "./gpus.js";

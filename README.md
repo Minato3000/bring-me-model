@@ -43,9 +43,19 @@ The kind is recognised from the model. Rerankers, and models that make speech or
 
 | To | You need |
 |---|---|
-| Plan | Node.js (tested with 24) and access to huggingface.co |
+| Plan | Node.js 22 or later, and access to huggingface.co |
 | Run a model | Linux, NVIDIA GPUs, Docker with Compose, the NVIDIA Container Toolkit |
 | Download a model through the app | The `hf` command |
+
+**The command**
+
+```sh
+npm install -g https://github.com/Minato3000/bring-me-model/releases/download/v1.0.0/bring-me-model-1.0.0.tgz
+```
+
+**The extension:** download `bring-me-model.vsix` from the [latest release](https://github.com/Minato3000/bring-me-model/releases/latest), then use **Extensions: Install from VSIX…** and reload the window.
+
+**From the source**, which the web page also needs:
 
 ```sh
 git clone https://github.com/Minato3000/bring-me-model.git
@@ -75,11 +85,7 @@ bring-me-model connect chat                                                 # ad
 
 ![The editor panel, with example data: models by GPU, and loading a model](assets/screenshots/vscode.png)
 
-```sh
-npm run package -w bring-me-model-vscode     # after the build; creates apps/vscode/bring-me-model.vsix
-```
-
-Install the file with **Extensions: Install from VSIX…** and reload the window. Then click the Bring Me Model icon in the side bar. It works on the machine your editor is connected to, and shows the same models as the command line. [More about the extension](apps/vscode/README.md).
+[Install the extension](#install), then click the Bring Me Model icon in the side bar. It works on the machine your editor is connected to, and shows the same models as the command line. [More about the extension](apps/vscode/README.md).
 
 ### Web page
 
@@ -178,6 +184,12 @@ npm test -w @bring-me-model/core        # one package, after a build
 | The engine versions | The image tags, then `npm run refresh-models`, which lists the model types they know. Add `-- --write` to save them |
 
 Rebuild after any change.
+
+| To make | Run |
+|---|---|
+| The npm package, in `apps/cli/npm/` | `npm run package -w bring-me-model` |
+| The extension, `apps/vscode/bring-me-model.vsix` | `npm run package -w bring-me-model-vscode` |
+| A release with both | Set the version in every `package.json`, update `docs/release-notes.md`, then push a tag such as `v1.0.0` |
 
 ## Help, and sharing results
 
