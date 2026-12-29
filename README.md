@@ -4,7 +4,7 @@
 
 **Know if a model will run, and how well, before you deploy it.**
 
-[![Test](https://github.com/Minato3000/bring-me-model/actions/workflows/test.yml/badge.svg)](https://github.com/Minato3000/bring-me-model/actions/workflows/test.yml) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue.svg)](LICENSE)
+[![Test](https://github.com/Minato3000/bring-me-model/actions/workflows/test.yml/badge.svg)](https://github.com/Minato3000/bring-me-model/actions/workflows/test.yml) [![npm](https://img.shields.io/npm/v/bring-me-model)](https://www.npmjs.com/package/bring-me-model) [![Open VSX](https://img.shields.io/open-vsx/v/Minato3000/bring-me-model-vscode)](https://open-vsx.org/extension/Minato3000/bring-me-model-vscode) [![Licence: Apache 2.0](https://img.shields.io/badge/licence-Apache_2.0-blue.svg)](LICENSE)
 
 Give it a Hugging Face model, a GPU and what you need. It tells you whether the model fits, how many requests it can serve, and which settings to use. Then it writes the Docker Compose files, and loads and manages the model with SGLang, vLLM or, for GGUF files, llama.cpp.
 
@@ -50,10 +50,10 @@ The kind is recognised from the model. Rerankers, and models that make speech or
 **The command**
 
 ```sh
-npm install -g https://github.com/Minato3000/bring-me-model/releases/download/v1.0.0/bring-me-model-1.0.0.tgz
+npm install -g bring-me-model
 ```
 
-**The extension:** download `bring-me-model.vsix` from the [latest release](https://github.com/Minato3000/bring-me-model/releases/latest), then use **Extensions: Install from VSIX…** and reload the window.
+**The extension:** in an editor that uses [Open VSX](https://open-vsx.org/extension/Minato3000/bring-me-model-vscode), search for **Bring Me Model** under Extensions. In VS Code, download `bring-me-model.vsix` from the [latest release](https://github.com/Minato3000/bring-me-model/releases/latest), use **Extensions: Install from VSIX…** and reload the window.
 
 **From the source**, which the web page also needs:
 
@@ -189,7 +189,7 @@ Rebuild after any change.
 |---|---|
 | The npm package, in `apps/cli/npm/` | `npm run package -w bring-me-model` |
 | The extension, `apps/vscode/bring-me-model.vsix` | `npm run package -w bring-me-model-vscode` |
-| A release with both | Set the version in every `package.json`, update `docs/release-notes.md`, then push a tag such as `v1.0.0` |
+| A release with both | Set the version in every `package.json`, update `docs/release-notes.md`, then push a tag such as `v1.0.0`. npm and Open VSX are separate steps: `npx npm@11 stage publish ./apps/cli/npm`, then approve it on npmjs.com, and upload the `.vsix` to Open VSX |
 
 ## Help, and sharing results
 
